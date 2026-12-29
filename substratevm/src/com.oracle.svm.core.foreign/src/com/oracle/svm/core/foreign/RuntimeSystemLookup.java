@@ -35,6 +35,7 @@ import java.util.function.Function;
 
 import org.graalvm.nativeimage.Platform;
 import org.graalvm.nativeimage.Platform.DARWIN;
+import org.graalvm.nativeimage.Platform.OHOS;
 import org.graalvm.nativeimage.Platform.WINDOWS;
 import org.graalvm.nativeimage.Platforms;
 import org.graalvm.nativeimage.c.function.CFunction;
@@ -103,6 +104,13 @@ public final class RuntimeSystemLookup {
             return lookup;
         } else if (Platform.includedIn(DARWIN.class)) {
             return Util_java_lang_foreign_SymbolLookup.libraryLookup(LookupNativeLibraries::loadLibraryPlatformSpecific, List.of("/usr/lib/libSystem.B.dylib"));
+        } else if (Platform.includedIn(OHOS.class)) {
+            /*
+             * OHOS uses musl libc, which folds the math and dynamic-loader functions into
+             * "libc.so"; glibc sonames such as "libc.so.6", "libm.so.6" and "libdl.so.2" do not
+             * exist and must not be loaded here.
+             */
+            return Util_java_lang_foreign_SymbolLookup.libraryLookup(LookupNativeLibraries::loadLibraryPlatformSpecific, List.of("libc.so"));
         } else {
             /*
              * This list of libraries was obtained by examining the dependencies of libsystemlookup,
