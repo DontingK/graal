@@ -27,6 +27,8 @@ package com.oracle.svm.hosted.c.libc;
 import java.util.Collections;
 import java.util.List;
 
+import org.graalvm.nativeimage.Platform;
+
 import com.oracle.svm.core.c.libc.MuslLibC;
 import com.oracle.svm.hosted.image.AbstractImage;
 import com.oracle.svm.shared.singletons.traits.BuiltinTraits.BuildtimeAccessOnly;
@@ -37,6 +39,10 @@ import com.oracle.svm.shared.singletons.traits.SingletonTraits;
 public class HostedMuslLibC extends MuslLibC implements HostedLibCBase {
     @Override
     public List<String> getAdditionalQueryCodeCompilerOptions() {
+        if (isOhos()) {
+            /* OHOS cross/target flags are supplied through --c-compiler-option or the toolchain. */
+            return Collections.emptyList();
+        }
         /* Avoid the dependency to muslc for builds cross compiling to muslc. */
         return isCrossCompiling()
                         ? Collections.singletonList("--static")
@@ -45,20 +51,31 @@ public class HostedMuslLibC extends MuslLibC implements HostedLibCBase {
 
     @Override
     public String getTargetCompiler() {
+        if (isOhos()) {
+            /* OpenHarmony uses clang from the OHOS NDK/command-line tools. */
+            return "clang";
+        }
         return isCrossCompiling() ? "x86_64-linux-musl-gcc" : "gcc";
     }
 
     @Override
     public boolean requiresLibCSpecificStaticJDKLibraries() {
-        return isCrossCompiling();
+        return isOhos() || isCrossCompiling();
     }
 
     @Override
     public List<String> getAdditionalLinkerOptions(AbstractImage.NativeImageKind imageKind) {
+        if (isOhos()) {
+            return List.of();
+        }
         if (imageKind != AbstractImage.NativeImageKind.EXECUTABLE) {
             return List.of();
         }
         return List.of("-no-pie");
+    }
+
+    private static boolean isOhos() {
+        return Platform.includedIn(Platform.OHOS.class);
     }
 
     private static boolean isCrossCompiling() {

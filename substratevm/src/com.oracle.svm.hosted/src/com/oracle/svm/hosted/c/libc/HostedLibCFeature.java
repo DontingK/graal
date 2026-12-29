@@ -46,9 +46,10 @@ public class HostedLibCFeature implements InternalFeature {
     @Override
     public void afterRegistration(AfterRegistrationAccess access) {
         String targetLibC = SubstrateOptions.UseLibC.getValue();
+        Platform platform = ImageSingletons.lookup(Platform.class);
         if (MuslLibC.NAME.equals(targetLibC)) {
-            UserError.guarantee(Platform.includedIn(Platform.AMD64.class),
-                            "The musl libc is not supported for target architecture '%s'. Currently, only AMD64 is supported.", ImageSingletons.lookup(Platform.class).getArchitecture());
+            UserError.guarantee(Platform.includedIn(Platform.AMD64.class) || Platform.includedIn(Platform.OHOS_AARCH64.class),
+                            "The musl libc is not supported for target platform '%s/%s'. Currently, only amd64 and ohos-aarch64 are supported.", platform.getOS(), platform.getArchitecture());
         }
         ServiceLoader<HostedLibCBase> loader = ServiceLoader.load(HostedLibCBase.class);
         for (HostedLibCBase libc : loader) {

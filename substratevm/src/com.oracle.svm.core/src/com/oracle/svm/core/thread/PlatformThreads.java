@@ -425,6 +425,9 @@ public abstract class PlatformThreads {
         if (Platform.includedIn(Platform.MACOS_AMD64.class)) {
             return 1024L * 1024L;
         }
+        if (Platform.includedIn(Platform.OHOS_AARCH64.class)) {
+            return 2040L * 1024L;
+        }
         if (Platform.includedIn(Platform.LINUX_AARCH64.class)) {
             return 2040L * 1024L;
         }

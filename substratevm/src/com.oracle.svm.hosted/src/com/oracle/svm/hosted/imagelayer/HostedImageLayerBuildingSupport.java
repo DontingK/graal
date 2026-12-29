@@ -45,6 +45,7 @@ import org.graalvm.nativeimage.Platform;
 import org.graalvm.nativeimage.Platform.DARWIN_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AMD64;
+import org.graalvm.nativeimage.Platform.OHOS_AARCH64;
 import org.graalvm.nativeimage.Platform.WINDOWS_AMD64;
 
 import com.oracle.graal.pointsto.BigBang;
@@ -423,11 +424,11 @@ public final class HostedImageLayerBuildingSupport extends ImageLayerBuildingSup
     }
 
     /**
-     * Currently layered images are supported on Linux AMD64/AArch64, Darwin AArch64, and
-     * Windows AMD64.
+     * Currently layered images are supported on Linux AMD64/AArch64, OpenHarmony AArch64, Darwin
+     * AArch64, and Windows AMD64.
      */
     private static boolean supportedPlatform(Platform platform) {
-        return platform instanceof LINUX_AMD64 || platform instanceof LINUX_AARCH64 || platform instanceof DARWIN_AARCH64 || platform instanceof WINDOWS_AMD64;
+        return platform instanceof LINUX_AMD64 || platform instanceof LINUX_AARCH64 || platform instanceof OHOS_AARCH64 || platform instanceof DARWIN_AARCH64 || platform instanceof WINDOWS_AMD64;
     }
 
     public static HostedImageLayerBuildingSupport initialize(HostedOptionValues values, ImageClassLoader imageClassLoader, Path builderTempDir) {

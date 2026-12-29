@@ -185,9 +185,13 @@ public class SubstrateOptions {
         @Override
         public String getValue(OptionValues values) {
             if (!hasBeenSet(values)) {
-                return Platform.includedIn(Platform.ANDROID.class)
-                                ? "bionic"
-                                : System.getProperty("substratevm.HostLibC", "glibc");
+                if (Platform.includedIn(Platform.ANDROID.class)) {
+                    return "bionic";
+                }
+                if (Platform.includedIn(Platform.OHOS.class)) {
+                    return System.getProperty("substratevm.HostLibC", "musl");
+                }
+                return System.getProperty("substratevm.HostLibC", "glibc");
             }
             return super.getValue(values);
         }

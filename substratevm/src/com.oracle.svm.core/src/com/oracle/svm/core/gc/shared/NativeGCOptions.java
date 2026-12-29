@@ -41,6 +41,7 @@ import org.graalvm.nativeimage.Platform;
 import org.graalvm.nativeimage.Platform.DARWIN_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AMD64;
+import org.graalvm.nativeimage.Platform.OHOS_AARCH64;
 import org.graalvm.nativeimage.Platform.WINDOWS_AMD64;
 import org.graalvm.nativeimage.Platforms;
 
@@ -273,8 +274,8 @@ public class NativeGCOptions {
             return;
         }
 
-        if (!Platform.includedIn(LINUX_AMD64.class) && !Platform.includedIn(LINUX_AARCH64.class) && !Platform.includedIn(DARWIN_AARCH64.class) && !Platform.includedIn(WINDOWS_AMD64.class)) {
-            throw RuntimeOptionValidation.abort("The option '" + optionKey.getName() + "' can only be used on Linux/amd64, Linux/aarch64, macOS/aarch64, or Windows/amd64.");
+        if (!Platform.includedIn(LINUX_AMD64.class) && !Platform.includedIn(LINUX_AARCH64.class) && !Platform.includedIn(OHOS_AARCH64.class) && !Platform.includedIn(DARWIN_AARCH64.class) && !Platform.includedIn(WINDOWS_AMD64.class)) {
+            throw RuntimeOptionValidation.abort("The option '" + optionKey.getName() + "' can only be used on Linux/amd64, Linux/aarch64, OpenHarmony/aarch64, macOS/aarch64, or Windows/amd64.");
         } else if (!SubstrateOptions.useG1GC()) {
             throw RuntimeOptionValidation.abort("The option '" + optionKey.getName() + "' can only be used with the G1 ('--gc=G1') garbage collector.");
         }

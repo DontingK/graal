@@ -1148,6 +1148,9 @@ public class NativeImage {
         addTargetArguments();
 
         String defaultLibC = OS.getCurrent() == OS.LINUX ? "glibc" : null;
+        if (targetPlatform != null && targetPlatform.startsWith("ohos-")) {
+            defaultLibC = "musl";
+        }
         targetLibC = getHostedOptionArgument(imageBuilderArgs, oHUseLibC).map(ArgumentEntry::value).orElse(System.getProperty("substratevm.HostLibC", defaultLibC));
 
         String clibrariesBuilderArg = config.getBuilderCLibrariesPaths().stream()

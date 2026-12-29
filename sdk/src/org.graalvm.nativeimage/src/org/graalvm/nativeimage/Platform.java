@@ -201,6 +201,23 @@ public interface Platform {
     }
 
     /**
+     * Supported operating system: OpenHarmony.
+     *
+     * @since 25.6
+     */
+    interface OHOS extends LINUX {
+
+        /**
+         * Returns string representing OHOS OS.
+         *
+         * @since 25.6
+         */
+        default String getOS() {
+            return "ohos";
+        }
+    }
+
+    /**
      * Basis for all Apple operating systems (MacOS and iOS).
      *
      * @since 19.0
@@ -259,7 +276,8 @@ public interface Platform {
     }
 
     /**
-     * Basis for all Linux operating systems on AARCH64 (LINUX_AARCH64 &amp; ANDROID_AARCH64).
+     * Basis for all Linux operating systems on AARCH64 (LINUX_AARCH64, ANDROID_AARCH64 &amp;
+     * OHOS_AARCH64).
      *
      * @since 22.1
      */
@@ -349,6 +367,23 @@ public interface Platform {
          * @since 21.0
          */
         public ANDROID_AARCH64() {
+        }
+
+    }
+
+    /**
+     * Supported leaf platform: OpenHarmony on AArch64 64-bit.
+     *
+     * @since 25.6
+     */
+    final class OHOS_AARCH64 implements OHOS, LINUX_AARCH64_BASE {
+
+        /**
+         * Instantiates a marker instance of this platform.
+         *
+         * @since 25.6
+         */
+        public OHOS_AARCH64() {
         }
 
     }

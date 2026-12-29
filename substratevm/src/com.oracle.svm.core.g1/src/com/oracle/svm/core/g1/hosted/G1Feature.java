@@ -36,6 +36,7 @@ import org.graalvm.nativeimage.Platform;
 import org.graalvm.nativeimage.Platform.DARWIN_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AARCH64;
 import org.graalvm.nativeimage.Platform.LINUX_AMD64;
+import org.graalvm.nativeimage.Platform.OHOS_AARCH64;
 import org.graalvm.nativeimage.Platform.WINDOWS_AMD64;
 import org.graalvm.nativeimage.hosted.Feature;
 import org.graalvm.nativeimage.impl.PinnedObjectSupport;
@@ -305,8 +306,8 @@ public class G1Feature implements InternalFeature {
     }
 
     private static void verifyOptionsAndPlatform() {
-        UserError.guarantee(Platform.includedIn(LINUX_AMD64.class) || Platform.includedIn(LINUX_AARCH64.class) || Platform.includedIn(DARWIN_AARCH64.class) || Platform.includedIn(WINDOWS_AMD64.class),
-                        "The G1 garbage collector ('--gc=G1') is currently only supported on Linux/amd64, Linux/aarch64, macOS/aarch64, and Windows/amd64.");
+        UserError.guarantee(Platform.includedIn(LINUX_AMD64.class) || Platform.includedIn(LINUX_AARCH64.class) || Platform.includedIn(OHOS_AARCH64.class) || Platform.includedIn(DARWIN_AARCH64.class) || Platform.includedIn(WINDOWS_AMD64.class),
+                        "The G1 garbage collector ('--gc=G1') is currently only supported on Linux/amd64, Linux/aarch64, OpenHarmony/aarch64, macOS/aarch64, and Windows/amd64.");
 
         verifyOptionEnabled(SubstrateOptions.AllowVMInternalThreads);
         verifyOptionEnabled(SubstrateOptions.ConcealedOptions.UseDedicatedVMOperationThread);
