@@ -4078,9 +4078,10 @@ class SubstrateCompilerFlagsBuilder(mx.ArchivableProject):
                 '-Dtruffle.TruffleRuntime=com.oracle.truffle.api.impl.DefaultTruffleRuntime', # use truffle interpreter as fallback
                 '-Dgraalvm.ForcePolyglotInvalid=true', # use PolyglotInvalid PolyglotImpl fallback (when --tool:truffle is not used)
             ]
-        if mx.get_os() == 'linux':
-            libc = mx.get_os_variant() if mx.get_os_variant() else 'glibc'
-            graal_compiler_flags_base.append('-Dsubstratevm.HostLibC=' + libc)
+        if mx.get_os() == 'linux' and mx.get_os_variant():
+            # Do not force glibc on default Linux hosts: cross-compilation targets
+            # (e.g. OHOS/musl) must be able to pick their own libc default.
+            graal_compiler_flags_base.append('-Dsubstratevm.HostLibC=' + mx.get_os_variant())
 
         for key in graal_compiler_flags_map:
             graal_compiler_flags_map[key] = graal_compiler_flags_base + graal_compiler_flags_map[key]

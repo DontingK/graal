@@ -189,7 +189,8 @@ public class SubstrateOptions {
                     return "bionic";
                 }
                 if (Platform.includedIn(Platform.OHOS.class)) {
-                    return System.getProperty("substratevm.HostLibC", "musl");
+                    /* OHOS only supports musl; ignore host libc properties such as mx's default glibc. */
+                    return "musl";
                 }
                 return System.getProperty("substratevm.HostLibC", "glibc");
             }
