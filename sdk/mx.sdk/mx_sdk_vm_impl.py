@@ -3484,8 +3484,9 @@ def graalvm_vendor_version():
     # Examples:
     # GraalVM CE 17.0.1+4.1
     # Oracle GraalVM 17.0.1+4.1
+    # GraalVM CE 25.6.5.1-dev+2.1-ohos  (this fork advertises HarmonyOS support)
     vendor = ('Oracle ' + _graalvm_base_name) if mx_sdk_vm.ee_implementor() else (_graalvm_base_name + ' CE')
-    return f"{vendor} {graalvm_version(version_type='vendor')}"
+    return f"{vendor} {graalvm_version(version_type='vendor')}-ohos"
 
 
 # GR-37542 current debug info on darwin bloats binary (stripping to a separate .dSYM folder is not implemented) and

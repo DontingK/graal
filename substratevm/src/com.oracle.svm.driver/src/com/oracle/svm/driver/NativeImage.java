@@ -2255,6 +2255,9 @@ public class NativeImage {
         String javaVMVersion = System.getProperty("java.vm.version");
         String javaVMInfo = System.getProperty("java.vm.info");
         System.out.printf("%s%s (%sbuild %s, %s)%n", javaVMName, vendorVersion, jdkDebugLevel, javaVMVersion, javaVMInfo);
+
+        /* HarmonyOS / OpenHarmony target support (GraalVM-OHOS fork). */
+        System.out.printf("HarmonyOS/OpenHarmony support: ohos-aarch64%n");
     }
 
     Path canonicalize(Path path) {
